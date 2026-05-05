@@ -1,50 +1,67 @@
-# Welcome to your Expo app 👋
+# GeoJournal
+* Author: Vlad Maliutin
+* Class: CS402
+* Semester: Spring 2026
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+GeoJournal is an Expo mobile app for capturing photo journal entries with notes and location data. Each entry can be viewed in a list, shared, deleted, and plotted on a map when location information is available.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Take a photo with the in-app camera
+- Attach a note to each entry
+- Save the entry locally with timestamp and optional location metadata
+- View all entries in a journal list
+- Open entries on a map when coordinates are available
+- Share a saved photo from the journal
+
+## Getting Started
+
+1. Install dependencies.
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Start the app.
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Run it on a device, simulator, or Expo Go from the Expo developer tools.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Scripts
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `npm start` - Start the Expo development server
+- `npm run android` - Launch on Android
+- `npm run ios` - Launch on iOS
+- `npm run web` - Launch in a web browser
+- `npm run lint` - Run the project linter
+- `npm run reset-project` - Restore the starter project structure
 
-## Get a fresh project
+## Permissions
 
-When you're ready, run:
+GeoJournal requests permissions for:
 
-```bash
-npm run reset-project
-```
+- Camera access for taking photos
+- Location access for capturing coordinates
+- Media library access for saving photos to the device
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+If a permission is denied, the app still saves the journal entry, but the related optional feature may be skipped.
 
-## Learn more
+## Project Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+- `App.js` - Application entry point and tab navigation
+- `screens/CameraScreen.js` - Camera capture and entry save flow
+- `screens/ListScreen.js` - Journal list view
+- `screens/MapScreen.js` - Map display for location-tagged entries
+- `components/EntryCard.js` - Journal entry card with share and delete actions
+- `docs/` - Project documentation
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Documentation
 
-## Join the community
+Start with [docs/index.md](docs/index.md) for the full docs index.
 
-Join our community of developers creating universal apps.
+## Notes
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This project uses a classic React Navigation tab setup in `App.js` rather than file-based routing.
